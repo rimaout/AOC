@@ -5,7 +5,8 @@ import Data.Ord (Down(..))
 main :: IO ()
 main = do
   numbers <- readIntegers "input.txt"
-  print (product (best (top numbers)))
+  print (product (best  (top numbers)))
+  print (product (worse (top numbers)))
 
 top :: [Int] -> [(Int, Int)]
 top nums = topAux (sort nums)
@@ -24,3 +25,6 @@ top nums = topAux (sort nums)
 
 best :: [(Int, Int)] -> [Int]
 best valReps = map fst (take 3 (sortOn (Down . snd) valReps))
+
+worse :: [(Int, Int)] -> [Int]
+worse valReps = map fst (take 3 (sortOn snd valReps))
