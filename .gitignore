@@ -1,5 +1,4 @@
 *.o
 *.hi
-2026/day1/mainV1
-2026/day1/mainV2
-2026/day2/main
+*.ha
+main
